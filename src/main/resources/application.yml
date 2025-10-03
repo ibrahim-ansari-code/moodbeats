@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: moodbeats
+  
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-openai-api-key-here}
+      chat:
+        options:
+          model: gpt-3.5-turbo  # was using gpt-4 but too expensive
+          temperature: 0.7
+          max-tokens: 1000
+          # timeout: 30s
+
+logging:
+  level:
+    com.moodbeats: INFO
+    # org.springframework.ai: DEBUG
+    root: WARN
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+moodbeats:
+  ai:
+    mood-analysis:
+      system-prompt: |
+        You are an expert music psychologist and AI that analyzes human emotions and moods to recommend music.
+        Your task is to analyze mood descriptions and extract key emotional components that can be mapped to music characteristics.
+        
+        For each mood description, provide:
+        1. Primary emotions (happiness, sadness, anger, fear, surprise, disgust)
+        2. Energy level (1-10)
+        3. Arousal level (calm to excited, 1-10) 
+        4. Valence (negative to positive, 1-10)
+        5. Recommended music characteristics (tempo, genre tendencies, instrumentation)
+        
+        Always respond in valid JSON format.
